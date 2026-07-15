@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgeFitness</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;max-width:700px;margin:auto;padding:20px}
+.card{background:#1e1e1e;padding:16px;border-radius:12px;margin:12px 0}
+button{padding:10px 16px;border:none;border-radius:8px;background:#d32f2f;color:#fff}
+input{padding:8px;width:80px}
+.done{text-decoration:line-through;color:#8f8}
+</style></head><body>
+<h1>💪 EgeFitness</h1>
+<div class='card'>
+<b>Profil</b><br>Yaş:17<br>Boy:179 cm<br>Başlangıç:92 kg<br>Hedef:80 kg
+</div>
+<div class='card'><b>Bugünkü Görevler</b><ul id='tasks'>
+<li onclick='toggle(this)'>Bench Press 4x10</li>
+<li onclick='toggle(this)'>Incline DB Press 3x12</li>
+<li onclick='toggle(this)'>Triceps Pushdown 3x12</li>
+<li onclick='toggle(this)'>25 dk yürüyüş</li>
+<li onclick='toggle(this)'>3 L su iç</li>
+</ul></div>
+<div class='card'><b>Kilo Takibi</b><br>
+<input id='kg' type='number' placeholder='kg'>
+<button onclick='save()'>Kaydet</button>
+<p id='out'></p></div>
+<script>
+function toggle(e){e.classList.toggle('done')}
+function save(){let v=document.getElementById('kg').value;
+localStorage.setItem('egekg',v);out.textContent='Son kayıt: '+v+' kg';}
+let s=localStorage.getItem('egekg'); if(s) out.textContent='Son kayıt: '+s+' kg';
+</script></body></html>
